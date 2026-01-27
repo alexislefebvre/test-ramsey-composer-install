@@ -1,0 +1,33 @@
+name: 🧪 CI
+
+on:
+    pull_request:
+    push:
+        branches:
+            - 'main'
+
+jobs:
+  tests:
+    name: 🧪 PHPUnit (🐘 ${{ matrix.php-versions }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php-versions: ['8.4', '8.5']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: 🐘 Setup PHP
+        uses: shivammathur/setup-php@44454db4f0199b8b9685a5d763dc37cbf79108e1 # v2.36.0
+        with:
+          php-version: ${{ matrix.php-versions }}
+
+      - name: 🎵 Install Composer dependencies
+        uses: ramsey/composer-install@3cf229dc2919194e9e36783941438d17239e8520 # v3.1.1
+
+      - name: 🧪 Run tests
+        run: |
+          vendor/bin/phpunit --testdox --testdox-summary tests/
