@@ -12,7 +12,7 @@ class ProjectTest extends TestCase
         $project = new Project();
 
         $this->assertSame(
-            'Hello World!',
+            'Oh Hi!',
             $project->getString(),
         );
     }
